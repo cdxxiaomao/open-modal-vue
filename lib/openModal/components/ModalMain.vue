@@ -1,0 +1,130 @@
+<script setup lang="ts">
+import { type ModalAppProps } from '../types'
+import { Render } from '../../render'
+
+const props = defineProps<ModalAppProps>()
+
+</script>
+
+<template>
+  <div class="modal-main">
+    <div
+      class="modal-header flex"
+      :class="{drag: true}"
+    >
+      <div class="modal-title">
+        <Render :content="props.title" />
+      </div>
+      <div
+        class="modal-header-button"
+      >
+        <div class="modal-fullscreen" />
+        <div
+          class="modal-close"
+        />
+      </div>
+    </div>
+    <div class="modal-body">
+      <Render :content="props.content" />
+    </div>
+    <div class="modal-footer">
+      底部
+    </div>
+  </div>
+</template>
+
+<style scoped lang="less">
+.modal-main{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column
+}
+
+.modal-header {
+  border-bottom: 1px solid rgba(136, 136, 136, 0.15);
+  font-size: 14px;
+  position: relative;
+  display: flex;
+
+  &.drag {
+    &:hover {
+      background: rgba(150, 150, 150, 0.04);
+      cursor: pointer;
+    }
+
+    &:active {
+      background: rgba(150, 150, 150, 0.1);
+    }
+  }
+}
+
+.modal-title {
+  padding: 12px 15px;
+  flex: 1
+}
+
+.modal-body {
+  flex: 1;
+  height: 1px;
+  overflow: auto;
+}
+
+.modal-fullscreen {
+  &:after {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M4 4v-.5h-.5V4zm7.646 8.354a.5.5 0 0 0 .708-.708zM4.5 10V4h-1v6zM4 4.5h6v-1H4zm-.354-.146l8 8l.708-.708l-8-8z'/%3E%3Cpath fill='%23000' d='M4 20v.5h-.5V20zm7.646-8.354a.5.5 0 0 1 .708.708zM4.5 14v6h-1v-6zM4 19.5h6v1H4zm-.354.146l8-8l.708.708l-8 8z'/%3E%3Cpath fill='%23000' d='M20 4v-.5h.5V4zm-7.646 8.354a.5.5 0 0 1-.708-.708zM19.5 10V4h1v6zm.5-5.5h-6v-1h6zm.354-.146l-8 8l-.708-.708l8-8z'/%3E%3Cpath fill='%23000' d='M20 20v.5h.5V20zm-7.646-8.354a.5.5 0 0 0-.708.708zM19.5 14v6h1v-6zm.5 5.5h-6v1h6zm.354.146l-8-8l-.708.708l8 8z'/%3E%3C/svg%3E");
+    background-color: currentColor;
+    -webkit-mask-image: var(--svg);
+    mask-image: var(--svg);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+
+}
+
+.modal-close {
+  &:after {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 30L30 2m0 28L2 2'/%3E%3C/svg%3E");
+    background-color: currentColor;
+    -webkit-mask-image: var(--svg);
+    mask-image: var(--svg);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+
+}
+
+.modal-header-button  {
+  display: flex;
+  align-items: center;
+  padding-right: 10px;
+  >div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(112, 112, 112, 0.8);
+    width: 26px;
+    height: 26px;
+    border-radius: 1000px;
+    transition: 0.2s;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(128, 128, 128, 0.2);
+    }
+  }
+}
+</style>
