@@ -22,7 +22,6 @@ export function useOpenModal (props: ModalAppProps) {
     props.show = true
     initModalContainerSizePosition()
     useResizeElement(unref(containerRef), props.resizeOptions)
-    console.dir(unref(containerRef))
 
     uninstallDragElement = dragElement(unref(containerRef), {
       handle: unref(containerRef).querySelector('.modal-header')

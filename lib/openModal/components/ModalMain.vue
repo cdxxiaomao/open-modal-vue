@@ -12,15 +12,26 @@ const props = defineProps<ModalAppProps>()
       class="modal-header flex"
       :class="{drag: true}"
     >
-      <div class="modal-title">
+      <div
+        class="modal-title"
+        @dblclick="modal.onChangeFullScreen()"
+      >
         <Render :content="props.title" />
       </div>
       <div
         class="modal-header-button"
       >
-        <div class="modal-fullscreen" />
+        <div
+          class="modal-fullscreen"
+          @click.stop="modal.onChangeFullScreen()"
+          @mousedown.stop
+          @mouseenter.stop
+        />
         <div
           class="modal-close"
+          @click.stop="modal.onClose()"
+          @mousedown.stop
+          @mouseenter.stop
         />
       </div>
     </div>
@@ -28,7 +39,23 @@ const props = defineProps<ModalAppProps>()
       <Render :content="props.content" />
     </div>
     <div class="modal-footer">
-      底部
+      <div class="modal-footer-left">
+        <Render :content="props.footer.footerLeft" />
+      </div>
+      <div
+        v-if="footer.cancel?.show"
+        class="modal-footer-button"
+      >
+        <Render :content="props.footer.cancel?.render?.(props.footer.cancel)" />
+      </div>
+      <Render :content="props.footer.footerButtonCenter" />
+      <div
+        v-if="footer?.ok?.show"
+        class="modal-footer-button"
+      >
+        <Render :content="props.footer.ok?.render?.(props.footer.ok)" />
+      </div>
+      <Render :content="props.footer.footerRight" />
     </div>
   </div>
 </template>
@@ -125,6 +152,26 @@ const props = defineProps<ModalAppProps>()
     &:hover {
       background: rgba(128, 128, 128, 0.2);
     }
+
+    &:active {
+      background: rgba(128, 128, 128, 0.3);
+    }
   }
+}
+
+.modal-footer {
+  display: flex;
+}
+
+.modal-footer-left {
+  flex: 1
+}
+.modal-footer {
+  padding: 8px 15px;
+  border-top: 1px solid rgba(136, 136, 136, 0.15);
+}
+
+.modal-footer-button {
+  margin-left: 10px;
 }
 </style>

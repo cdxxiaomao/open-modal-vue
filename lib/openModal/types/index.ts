@@ -11,7 +11,7 @@ export interface OpenModalProps {
   /**
    * 弹窗标题
    */
-  title: RenderType
+  title?: RenderType
   /**
    * 弹窗类型
    */
@@ -45,6 +45,10 @@ export interface OpenModalProps {
    */
   isOpenMore?: boolean
   /**
+   * 面板界面加载状态
+   */
+  loading?: boolean
+  /**
    * 是否显示半透明背景
    */
   mask?: boolean
@@ -57,29 +61,13 @@ export interface OpenModalProps {
    */
   footer?: {
     /**
-     * 是否显示确认按钮
+     * 确认按钮
      */
-    isOk?: boolean
-    /**
-     * 是否显示取消按钮
-     */
-    isCancel?: boolean
+    ok?: ButtonProps
     /**
      * 取消按钮
      */
-    cancelText?: string | number | Ref<string | number>
-    /**
-     * 取消按钮渲染
-     */
-    cancelRender?: RenderType
-    /**
-     * 确认按钮
-     */
-    okText?: string | number | Ref<string | number>
-    /**
-     * 自定义渲染确认按钮
-     */
-    okRender?: RenderType
+    cancel?: ButtonProps
     /**
      * 底部左侧渲染区
      */
@@ -150,6 +138,10 @@ export interface ModalMapItem {
    * @param props
    */
   setProps: (props: OpenModalProps) => void
+  /**
+   * 切换全屏
+   */
+  onChangeFullScreen: () => void
 }
 
 /**
@@ -158,4 +150,28 @@ export interface ModalMapItem {
 export interface ModalAppProps extends OpenModalProps {
   onMounted: (state: ModalAppProps) => void
   show: boolean
+  modal: ModalMapItem
+}
+
+interface ButtonProps {
+  /**
+   * 是否显示按钮
+   */
+  show?: boolean
+  /**
+   * 按钮文字
+   */
+  text?: string | number | Ref<string | number>
+  /**
+   * 自定义渲染按钮
+   */
+  render?: (buttonProps: ButtonProps) => RenderType
+  /**
+   * 禁用状态
+   */
+  disabled?: boolean
+  /**
+   * 加载状态
+   */
+  loading?: boolean
 }

@@ -24,10 +24,14 @@ const modalDefaultProps: OpenModalProps = {
   },
   isOpenMore: false,
   footer: {
-    isOk: true,
-    isCancel: true,
-    okText: '确认',
-    cancelText: '取消'
+    ok: {
+      show: true,
+      text: '确认'
+    },
+    cancel: {
+      show: true,
+      text: '取消'
+    }
   },
   isResize: true,
   zIndex: 999,
@@ -37,7 +41,8 @@ const modalDefaultProps: OpenModalProps = {
     showOnHover: true,
     isFixed: true,
     showHandleStyle: false,
-    position: ['top-left', 'top-right', 'bottom-left', 'bottom-right', 'top', 'bottom', 'left', 'right']
+    position: ['top-left', 'top-right', 'bottom-left', 'bottom-right', 'top', 'bottom', 'left', 'right'],
+    isImportant: false
   }
 }
 
@@ -78,22 +83,6 @@ export function openModal (props: OpenModalProps) {
     wrapperEl.style.zIndex = modalProps.zIndex.toString()
 
     let modalState: ModalAppProps
-    const ModalAppNode = h(ModalApp, {
-      ...modalProps,
-      show: false,
-      onMounted (state) {
-        modalState = state
-      }
-    })
-
-    console.log('modalProps', modalProps)
-    console.log('modalDefaultProps', modalDefaultProps)
-    modalProps.appContext && (ModalAppNode.appContext = modalProps.appContext)
-
-    // ModalAppNode.appContext = modalDefaultProps.appContext
-    render(ModalAppNode, wrapperEl)
-
-    modalProps.getContainer?.().appendChild(wrapperEl)
 
     const modal: ModalMapItem = {
       wrapperEl,
@@ -107,8 +96,28 @@ export function openModal (props: OpenModalProps) {
       },
       setProps (props) {
         Object.assign(modalState, deepMerge(modalState, props))
+      },
+      onChangeFullScreen () {
+        modalState?.isFullScreen ? modalState.isFullScreen = false : modalState.isFullScreen = true
       }
     }
+
+    const ModalAppNode = h(ModalApp, {
+      ...modalProps,
+      show: false,
+      onMounted (state) {
+        modalState = state
+      },
+      modal
+    })
+
+    modalProps.appContext && (ModalAppNode.appContext = modalProps.appContext)
+
+    // ModalAppNode.appContext = modalDefaultProps.appContext
+    render(ModalAppNode, wrapperEl)
+
+    modalProps.getContainer?.().appendChild(wrapperEl)
+
     // 存储弹窗
     modalMap.set(modalKey, modal)
   }

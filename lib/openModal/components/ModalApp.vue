@@ -29,19 +29,54 @@ const { containerRef } = useOpenModal(state)
     <div
       ref="containerRef"
       class="modal-container"
+      :class="{'full-screen': modalProps.isFullScreen}"
     >
       <ModalMain v-bind="modalProps" />
     </div>
   </div>
 </template>
 
+<style lang="less">
+html.dark {
+  .modal-container {
+    --modal-bg-color: #212121;
+    --modal-text-color: #cccccc;
+  }
+}
+</style>
+
 <style scoped lang="less">
+
 .modal-app,.modal-mask {
+  --modal-bg-color: #fff;
+  --modal-text-color: #1f1f1f;
   position: fixed;
   left: 0;
   top: 0;
   right: 0;
   bottom: 0;
+
+  .modal-container {
+    background: var(--modal-bg-color);
+    color: var(--modal-text-color);
+    position: absolute;
+
+    &.full-screen {
+      left: 0!important;
+      top: 0!important;
+      width: 100%!important;
+      height: 100%!important;
+
+      :deep(>.modal-main) {
+        >.modal-header {
+          pointer-events: none;
+          >* {
+            pointer-events: auto;
+          }
+        }
+      }
+    }
+  }
 }
 
 .modal-mask {
@@ -53,8 +88,4 @@ const { containerRef } = useOpenModal(state)
   }
 }
 
-.modal-container {
-  background: #fff;
-  position: absolute;
-}
 </style>
