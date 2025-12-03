@@ -1,7 +1,7 @@
 {
-  "name": "base-vite-vue-ts-eslint-husky",
-  "version": "1.0.0",
-  "description": "vite+vue+ts+less+eslint+husky基础环境",
+  "name": "poohou-open-modal-vue",
+  "version": "0.0.1",
+  "description": "一个方便使用的弹窗构建方法。",
   "main": "dist/index.es.js",
   "module": "dist/index.es.js",
   "typings": "dist/lib/index.d.ts",
@@ -13,7 +13,7 @@
     "release-minor": "standard-version --release-as minor",
     "release-patch": "standard-version --release-as patch",
     "lib:publish": "node publish.js",
-    "release-tag": "node build/release.js && npm run lib:publish",
+    "release-tag": "node build/release.js && npm run build && npm run lib:publish",
     "prepare": "husky install",
     "copy-changelog": "node ./build/copyChangelog.js",
     "docs:dev": "vitepress dev docs",
@@ -22,7 +22,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://gitee.com/xxiaomao/base-vite-vue-ts-eslint-husky.git"
+    "url": "https://github.com/cdxxiaomao/open-modal-vue.git"
   },
   "keywords": [],
   "author": "",
@@ -33,6 +33,8 @@
     "@typescript-eslint/eslint-plugin": "^6.4.0",
     "@typescript-eslint/parser": "^6.7.3",
     "@vitejs/plugin-vue": "^5.2.4",
+    "ant-design-vue": "^4.2.6",
+    "dayjs": "^1.11.19",
     "eslint": "^8.0.1",
     "eslint-config-standard-with-typescript": "^39.1.0",
     "eslint-plugin-import": "^2.25.2",
@@ -90,5 +92,9 @@
   },
   "files": [
     "dist"
-  ]
+  ],
+  "dependencies": {
+    "poohou-drag-element": "^0.0.5",
+    "poohou-resize-element": "^0.1.1"
+  }
 }

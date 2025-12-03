@@ -21,6 +21,8 @@
     "src/*.ts",
     "src/**/*.ts",
     "src/**/*.vue",
+    "lib/*.vue",
+    "lib/**/*.vue",
     "src/*.vue",
     "tsconfig.json",
     ".eslintrc.js",
