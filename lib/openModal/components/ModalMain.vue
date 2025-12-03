@@ -3,11 +3,13 @@ import { type ModalAppProps } from '../types'
 import { Render } from '../../render'
 
 const props = defineProps<ModalAppProps>()
-
 </script>
 
 <template>
-  <div class="modal-main">
+  <div
+    class="modal-main"
+    :class="{show: props.show}"
+  >
     <div
       class="modal-header flex"
       :class="{drag: true}"
@@ -29,7 +31,7 @@ const props = defineProps<ModalAppProps>()
         />
         <div
           class="modal-close"
-          @click.stop="modal.onClose()"
+          @click.stop="props.modal.onCancel()"
           @mousedown.stop
           @mouseenter.stop
         />
@@ -46,14 +48,20 @@ const props = defineProps<ModalAppProps>()
         v-if="footer.cancel?.show"
         class="modal-footer-button"
       >
-        <Render :content="props.footer.cancel?.render?.(props.footer.cancel)" />
+        <Render
+          :content="props.footer.cancel?.render?.(props.footer.cancel)"
+          @click.stop="props.modal.onCancel()"
+        />
       </div>
       <Render :content="props.footer.footerButtonCenter" />
       <div
         v-if="footer?.ok?.show"
         class="modal-footer-button"
       >
-        <Render :content="props.footer.ok?.render?.(props.footer.ok)" />
+        <Render
+          :content="props.footer.ok?.render?.(props.footer.ok)"
+          @click.stop="props.modal.onOk()"
+        />
       </div>
       <Render :content="props.footer.footerRight" />
     </div>
@@ -66,7 +74,17 @@ const props = defineProps<ModalAppProps>()
   width: 100%;
   height: 100%;
   display: flex;
-  flex-direction: column
+  flex-direction: column;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: 0.2s;
+  background: var(--modal-bg-color);
+  color: var(--modal-text-color);
+
+  &.show {
+    opacity: 1;
+    transform: scale(1) ;
+  }
 }
 
 .modal-header {

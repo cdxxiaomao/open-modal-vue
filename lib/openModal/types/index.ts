@@ -137,23 +137,31 @@ export interface ModalMapItem {
    * 设置弹窗属性方法
    * @param props
    */
-  setProps: (props: OpenModalProps) => void
+  setProps: (props: ModalAppProps) => void
   /**
    * 切换全屏
    */
   onChangeFullScreen: () => void
+  /**
+   * 点击确认按钮
+   */
+  onOk: () => Promise<void> | void
+  /**
+   * 点击取消按钮执行
+   */
+  onCancel: () => Promise<void> | void
 }
 
 /**
  * 弹窗参数
  */
 export interface ModalAppProps extends OpenModalProps {
-  onMounted: (state: ModalAppProps) => void
-  show: boolean
-  modal: ModalMapItem
+  onMounted?: (state: ModalAppProps) => void
+  show?: boolean
+  modal?: ModalMapItem
 }
 
-interface ButtonProps {
+export interface ButtonProps {
   /**
    * 是否显示按钮
    */

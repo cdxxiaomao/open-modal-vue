@@ -19,7 +19,9 @@ export function useOpenModal (props: ModalAppProps) {
   const dragTitle = ref<HTMLElement>()
 
   function init () {
-    props.show = true
+    setTimeout(() => {
+      props.show = true
+    })
     initModalContainerSizePosition()
     useResizeElement(unref(containerRef), props.resizeOptions)
 

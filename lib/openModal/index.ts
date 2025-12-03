@@ -89,16 +89,69 @@ export function openModal (props: OpenModalProps) {
       modalKey,
       props: modalProps,
       onClose () {
-        render(null, wrapperEl)
-        modalState = null
-        wrapperEl.remove()
-        wrapperEl = null
+        modal.setProps({
+          show: false
+        })
+
+        setTimeout(() => {
+          render(null, wrapperEl)
+          modalState = null
+          wrapperEl.remove()
+          wrapperEl = null
+          props.onOpenChange?.(false)
+        }, 230)
       },
       setProps (props) {
         Object.assign(modalState, deepMerge(modalState, props))
       },
       onChangeFullScreen () {
         modalState?.isFullScreen ? modalState.isFullScreen = false : modalState.isFullScreen = true
+      },
+      async onOk () {
+        modal.setProps({
+          footer: {
+            ok: {
+              loading: true
+            }
+          }
+        })
+        try {
+          await props.onOk?.()
+          setTimeout(() => {
+            modal.onClose()
+          })
+        } finally {
+          modal.setProps({
+            footer: {
+              ok: {
+                loading: false
+              }
+            }
+          })
+        }
+      },
+      async onCancel () {
+        modal.setProps({
+          footer: {
+            cancel: {
+              loading: true
+            }
+          }
+        })
+        try {
+          await props.onCancel?.()
+          setTimeout(() => {
+            modal.onClose()
+          })
+        } finally {
+          modal.setProps({
+            footer: {
+              cancel: {
+                loading: false
+              }
+            }
+          })
+        }
       }
     }
 
@@ -117,6 +170,8 @@ export function openModal (props: OpenModalProps) {
     render(ModalAppNode, wrapperEl)
 
     modalProps.getContainer?.().appendChild(wrapperEl)
+
+    props.onOpenChange?.(true)
 
     // 存储弹窗
     modalMap.set(modalKey, modal)

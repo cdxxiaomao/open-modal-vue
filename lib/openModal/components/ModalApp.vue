@@ -15,7 +15,6 @@ const modalProps = computed<ModalAppProps>(() => {
 })
 
 const { containerRef } = useOpenModal(state)
-
 </script>
 
 <template>
@@ -57,8 +56,7 @@ html.dark {
   bottom: 0;
 
   .modal-container {
-    background: var(--modal-bg-color);
-    color: var(--modal-text-color);
+
     position: absolute;
 
     &.full-screen {
