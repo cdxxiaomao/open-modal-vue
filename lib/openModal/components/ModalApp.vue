@@ -18,7 +18,10 @@ const { containerRef } = useOpenModal(state)
 </script>
 
 <template>
-  <div class="modal-app">
+  <div
+    class="modal-app"
+    :class="{drawer: modalProps.mode ==='drawer'}"
+  >
     <div
       v-if="modalProps.mask && !modalProps.isOpenMore"
       class="modal-mask"
@@ -73,6 +76,17 @@ html.dark {
           }
         }
       }
+    }
+  }
+}
+
+.modal-app {
+  &.drawer {
+    >.modal-container {
+      height: 100% !important;
+      top: 0 !important;
+      right: 0 !important;
+      left: auto!important;
     }
   }
 }

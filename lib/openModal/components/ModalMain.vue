@@ -8,7 +8,7 @@ const props = defineProps<ModalAppProps>()
 <template>
   <div
     class="modal-main"
-    :class="{show: props.show}"
+    :class="{show: props.show, drawer: props.mode}"
   >
     <div
       class="modal-header flex"
@@ -76,15 +76,28 @@ const props = defineProps<ModalAppProps>()
   display: flex;
   flex-direction: column;
   opacity: 0;
-  transform: scale(0.6);
   transition: 0.2s;
   background: var(--modal-bg-color);
   color: var(--modal-text-color);
 
-  &.show {
-    opacity: 1;
-    transform: scale(1) ;
+  &:not(.drawer) {
+    transform: scale(0.6);
+
+    &.show {
+      opacity: 1;
+      transform: scale(1) ;
+    }
   }
+
+  &.drawer {
+    transform: translateX(100%);
+
+    &.show {
+      opacity: 1;
+      transform: translateX(0px);
+    }
+  }
+
 }
 
 .modal-header {
