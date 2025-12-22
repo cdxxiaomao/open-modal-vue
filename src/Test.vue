@@ -5,11 +5,6 @@ import { Button } from 'ant-design-vue'
 
 const currentInstance = getCurrentInstance()
 
-window.appContext = {
-  ...currentInstance.appContext,
-  provides: currentInstance.provides
-}
-
 setOpenModalDefaultProps({
   footer: {
     ok: {

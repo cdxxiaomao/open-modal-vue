@@ -31,6 +31,13 @@
       >
         改变参数
       </Button>
+
+      <Button
+        style="width: 100%; height: 40px; margin-top: 10px"
+        @click="onOpenDrawer"
+      >
+        打开抽屉
+      </Button>
     </div>
   </ConfigProvider>
 </template>
@@ -76,11 +83,23 @@ function onSetProps () {
     title: '哎哟改变了'
   })
 }
+
+function onOpenDrawer () {
+  openModal({
+    mode: 'drawer'
+  })
+}
 </script>
 
 <style scoped lang="less">
 .container {
   width: 100%;
   height: 100%
+}
+</style>
+
+<style lang="less">
+.dark {
+  background: #000;
 }
 </style>
