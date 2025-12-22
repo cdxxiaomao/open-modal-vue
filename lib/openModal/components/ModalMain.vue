@@ -106,8 +106,9 @@ const props = defineProps<ModalAppProps>()
 }
 
 .modal-title {
-  padding: 12px 15px;
-  flex: 1
+  padding: 15px 15px;
+  flex: 1;
+  font-size: 16px;
 }
 
 .modal-body {
