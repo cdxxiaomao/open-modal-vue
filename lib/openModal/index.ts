@@ -98,6 +98,7 @@ export function openModal (props: OpenModalProps) {
           modalState = null
           wrapperEl.remove()
           wrapperEl = null
+          modalMap.delete(modalKey)
           props.onOpenChange?.(false)
         }, 230)
       },
