@@ -1,6 +1,6 @@
 {
   "name": "poohou-open-modal-vue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "一个方便使用的弹窗构建方法。",
   "main": "dist/index.es.js",
   "module": "dist/index.es.js",

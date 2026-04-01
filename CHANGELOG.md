@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.1](https://github.com/cdxxiaomao/open-modal-vue/compare/v0.1.0...v0.1.1) (2026-04-01)
+
+
+### Bug Fixes
+
+* 修复弹窗全屏时，全屏图标没有修改成缩小图标的问题 ([0feafe0](https://github.com/cdxxiaomao/open-modal-vue/commit/0feafe0dac8d4d67103f014f88414d0402f24ec1))
+
 ## 0.1.0 (2025-12-22)
 
 
