@@ -40,12 +40,12 @@ const props = defineProps<ModalAppProps>()
     <div class="modal-body">
       <Render :content="props.content" />
     </div>
-    <div class="modal-footer">
+    <div v-if="props.footer !== false" class="modal-footer">
       <div class="modal-footer-left">
-        <Render :content="props.footer.footerLeft" />
+        <Render :content="props.footer?.footerLeft" />
       </div>
       <div
-        v-if="footer.cancel?.show"
+        v-if="props.footer?.cancel?.show"
         class="modal-footer-button"
       >
         <Render
@@ -53,9 +53,9 @@ const props = defineProps<ModalAppProps>()
           @click.stop="props.modal.onCancel()"
         />
       </div>
-      <Render :content="props.footer.footerButtonCenter" />
+      <Render :content="props.footer?.footerButtonCenter" />
       <div
-        v-if="footer?.ok?.show"
+        v-if="props.footer?.ok?.show"
         class="modal-footer-button"
       >
         <Render
@@ -63,7 +63,7 @@ const props = defineProps<ModalAppProps>()
           @click.stop="props.modal.onOk()"
         />
       </div>
-      <Render :content="props.footer.footerRight" />
+      <Render :content="props.footer?.footerRight" />
     </div>
   </div>
 </template>

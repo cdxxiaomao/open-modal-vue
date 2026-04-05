@@ -80,7 +80,7 @@ export interface OpenModalProps {
      * 底部确认按钮右侧渲染区域
      */
     footerRight?: RenderType
-  }
+  } | false
   /**
    * 点击取消按钮，关闭事件，支持异步自动按钮加载效果
    */
