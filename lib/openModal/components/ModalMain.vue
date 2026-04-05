@@ -40,7 +40,10 @@ const props = defineProps<ModalAppProps>()
     <div class="modal-body">
       <Render :content="props.content" />
     </div>
-    <div v-if="props.footer !== false" class="modal-footer">
+    <div
+      v-if="props.footer !== false"
+      class="modal-footer"
+    >
       <div class="modal-footer-left">
         <Render :content="props.footer?.footerLeft" />
       </div>
@@ -128,6 +131,46 @@ const props = defineProps<ModalAppProps>()
   flex: 1;
   height: 1px;
   overflow: auto;
+
+  /* 滚动条样式 */
+  &::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    // border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+/* 暗黑模式下的滚动条样式 */
+html.dark {
+  .modal-body {
+    &::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.05);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      &:active {
+        background: rgba(255, 255, 255, 0.1);
+      }
+    }
+  }
 }
 
 .modal-fullscreen {
