@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.2](https://github.com/cdxxiaomao/open-modal-vue/compare/v0.1.1...v0.1.2) (2026-04-05)
+
+
+### Bug Fixes
+
+* 优化弹窗滚动条样式 ([70180f7](https://github.com/cdxxiaomao/open-modal-vue/commit/70180f71450ad238589f16db4c628b7cb09a03c7))
+* 修复弹窗底部渲染逻辑，支持 footer 为 false 的情况 ([436af74](https://github.com/cdxxiaomao/open-modal-vue/commit/436af740acb40b9722ebff3ddc76373abc386575))
+
 ### [0.1.1](https://github.com/cdxxiaomao/open-modal-vue/compare/v0.1.0...v0.1.1) (2026-04-01)
 
 

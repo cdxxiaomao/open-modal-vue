@@ -1,6 +1,6 @@
 {
   "name": "poohou-open-modal-vue",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "一个方便使用的弹窗构建方法。",
   "main": "dist/index.es.js",
   "module": "dist/index.es.js",
@@ -13,7 +13,7 @@
     "release-minor": "standard-version --release-as minor",
     "release-patch": "standard-version --release-as patch",
     "lib:publish": "node publish.js",
-    "release-tag": "node build/release.js && npm run build && npm run lib:publish",
+    "release-tag": "node build/release.js && npm run build",
     "prepare": "husky install",
     "copy-changelog": "node ./build/copyChangelog.js",
     "docs:dev": "vitepress dev docs",
